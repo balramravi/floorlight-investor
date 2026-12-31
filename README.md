@@ -31,8 +31,8 @@ Do not put real casino data, customer floor plans, passwords or anything from an
 | Part | Status |
 |---|---|
 | Two-floor demo with alerts, staff and elevator | Works, with simulated data |
-| Floor plan import from SVG | Works, tested on two drawing styles |
-| Floor plan import from PNG and JPG | Works, tested on two drawings |
+| Floor plan import from SVG | Works, tested on three drawing styles |
+| Floor plan import from PNG and JPG | Works, tested on three drawings |
 | Alerts and jobs on an imported floor | Not started |
 | Reading machine numbers from pictures | Not started |
 | Investor landing page and pitch deck | Not started |
@@ -42,7 +42,6 @@ Do not put real casino data, customer floor plans, passwords or anything from an
 - All casino data shown is simulated, and the pitch must say so
 - Open: who owns the idea, given that team members work in the industry. Needs a lawyer
 - Open: is the name Floorlight free to use?
-- Open: the sample plan needs permission or replacing (see the end of this page)
 
 ## Try this
 
@@ -85,14 +84,15 @@ Open `import.html`. Four steps: upload a plan, match what is on it, review what 
 | `js/picture.js` | Finds lookalikes in pictures, on several cores |
 | `js/floor3d.js` | Draws any floor file in 3D |
 | `js/import.js` | The four screens |
-| `js/sample-plan.js` | The sample plan |
+| `js/sample-plan.js` | The sample plan, as used by the import page |
+| `samples/juniper-floor-1.svg` | The same plan as a file, to try the upload with |
 
 What it does not do yet:
 
 - PDF, DWG and DXF files are refused with an explanation
 - Pictures are not read for machine numbers. Numbers are assigned and can be changed one by one
-- Picture search has been tested on two drawings only. Photos taken at an angle are not straightened
+- Picture search has been tested on three drawings only. Photos taken at an angle are not straightened
 - Imported floors show simulated activity. They are not connected to the alerts, jobs and guests in `demo.html`
 - Each browser remembers one floor. There are no customer accounts and no server
 
-The sample plan is marked "Prepared for an OKVIZ worked example". Check that you may use it before showing it to anyone.
+The sample plan is an original drawing of a fictional casino, made for this project.
