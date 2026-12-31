@@ -35,7 +35,8 @@ Do not put real casino data, customer floor plans, passwords or anything from an
 | Floor plan import from PNG and JPG | Works, tested on three drawings |
 | Alerts, staff and jobs on an imported floor | Works, with simulated data |
 | Reading machine numbers from pictures | Not started |
-| Investor landing page and pitch deck | Not started |
+| Investor landing page | Works |
+| Pitch deck | Not started |
 
 ## Decisions and open questions
 
