@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Import a floor plan, Floorlight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/import.css">
+</head>
+<body data-step="1">
+<header>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#8a1f47"/><path d="M16 5l8 11-8 11-8-11z" fill="#f0c987"/><path d="M16 11l3.6 5-3.6 5-3.6-5z" fill="#8a1f47"/></svg><b>Floorlight</b></a>
+  <ol id="steps" aria-label="Import steps"></ol>
+  <span class="sim" id="src"></span>
+</header>
+<main id="up">
+  <div class="card">
+    <h1>Turn a floor plan into a live 3D floor</h1>
+    <p class="lead">Add a drawing or picture of your gaming floor. You check what was found before anything goes live.</p>
+    <label id="drop"><input type="file" id="file" accept=".svg,.png,.jpg,.jpeg,.webp,image/svg+xml,image/png,image/jpeg,image/webp"><b>Drop a floor plan here</b><span>or choose a file: SVG, PNG or JPG</span></label>
+    <p id="err" role="alert"></p>
+    <div class="row2"><button class="btn" id="sample">Use the sample plan</button><button class="btn" id="samplePic">Use a sample picture</button><button class="btn" id="resume" hidden>Open the last floor</button></div>
+    <p class="note">SVG is read almost by itself. With a picture, you mark one machine and we find the rest. PDF and DWG files are not supported yet. The file is read in this browser and is not uploaded anywhere.</p>
+  </div>
+</main>
+<main id="work">
+  <aside id="side"></aside>
+  <section id="planBox" aria-label="Floor plan"><div class="tools" role="group" aria-label="Plan view"><button data-p="in" aria-label="Zoom in">+</button><button data-p="out" aria-label="Zoom out">−</button><button data-p="fit" aria-label="Show the whole plan">⤢</button></div><div id="hint" role="status"></div></section>
+  <section id="modelBox" aria-label="3D preview"><canvas id="gl" aria-label="3D view of the imported floor"></canvas><div id="labels"></div></section>
+</main>
+<div id="live"></div>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script src="js/models.js"></script><script src="js/plan.js"></script><script src="js/picture.js"></script><script src="js/sample-plan.js"></script><script src="js/floor3d.js"></script><script src="js/import.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Floorlight casino floor</title>
+<meta name="description" content="Interactive 3D casino floor concept with simulated slots, tables, tickets and guests.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<canvas id="gl" aria-label="3D map of the casino floor. Everything on it is also in the lists."></canvas>
+<div id="labels"></div><div id="tip" class="tip" hidden></div>
+<header>
+  <a class="brand" href="index.html" target="_top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#8a1f47"/><path d="M16 5l8 11-8 11-8-11z" fill="#f0c987"/><path d="M16 11l3.6 5-3.6 5-3.6-5z" fill="#8a1f47"/></svg><b>Floorlight</b></a>
+  <nav id="areas" aria-label="Area"></nav>
+  <div class="find"><input id="q" type="search" placeholder="Find a machine, table, guest or ticket" aria-label="Find a machine, table, guest or ticket" autocomplete="off"><div id="found" hidden></div></div>
+  <button id="tourBtn">Tour</button>
+  <span class="sim">Simulated</span><time id="clock"></time>
+</header>
+<section id="kpis" aria-label="Key figures"></section>
+<div id="tour" role="dialog" aria-label="Guided tour" hidden></div>
+<div id="toast" role="status"></div>
+<div id="floors" role="group" aria-label="Floor"></div>
+<div id="tools" role="group" aria-label="Map view">
+  <button data-t="in" aria-label="Zoom in">+</button><button data-t="out" aria-label="Zoom out">−</button>
+  <button data-t="home" aria-label="Reset view"><svg viewBox="0 0 20 20"><path d="M3 9l7-6 7 6v8h-5v-5H8v5H3z"/></svg></button>
+  <button data-t="night" aria-label="Night lighting" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M16.5 12.5A7 7 0 017.500 3.500a7 7 0 109 9z"/></svg></button>
+</div>
+<section id="flow" aria-label="Progress"></section>
+<aside id="panel" aria-label="Details"></aside>
+<div id="legend"></div>
+<div id="fail" hidden><b>The 3D floor could not load.</b> It needs WebGL and an internet connection for the 3D library.</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script>if(!window.THREE||!THREE.OrbitControls||!THREE.RoundedBoxGeometry||!THREE.BufferGeometryUtils)document.getElementById('fail').hidden=false</script>
+<script src="js/data.js"></script><script src="js/models.js"></script><script src="js/people-data.js"></script><script src="js/people.js"></script><script src="js/outside.js"></script><script src="js/scene.js"></script><script src="js/ui.js"></script>
+</body>
+</html>

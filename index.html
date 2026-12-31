@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Floorlight: a live view of the casino floor</title>
+<meta name="description" content="A 3D product concept for casino floor teams. Two floors of slots, tables, tickets and guests in one live map. By Balram Ravi.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+<div class="top">
+<header><a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#8a1f47"/><path d="M16 5l8 11-8 11-8-11z" fill="#f0c987"/><path d="M16 11l3.6 5-3.6 5-3.6-5z" fill="#8a1f47"/></svg>Floorlight</a>
+<nav><a href="#platform">Platform</a><a href="#workflows">Workflows</a><a href="#story">Design story</a><a href="import.html">Import a floor plan</a></nav><a class="btn gold" href="demo.html">Open the demo</a></header>
+<section class="hero"><div><h1>Know what your casino floor needs next</h1>
+<p>Every floor, table, ticket and guest on one live 3D map. See the problem, send someone, and watch it get fixed.</p>
+<div class="acts"><a class="btn gold" href="demo.html?tour">Take the tour</a><a class="btn line" href="#story">Read the design story</a></div></div></section>
+<img class="night" src="images/floor-night.jpg" width="2400" height="1350" alt="The Juniper at night in 3D: a casino with lit windows, a rooftop pool and a curved hotel tower above it.">
+</div>
+
+<main>
+<section id="platform" class="wrap">
+  <div class="intro"><h2>Try the whole building here</h2><p>Open the building, click a machine, search for a ticket or follow a guest. It runs in your browser, with no account.</p></div>
+  <div class="stage">
+    <div class="bar"><div class="seg" role="group" aria-label="Preview device"><button data-w="1440" data-h="900" aria-pressed="true">Desktop</button><button data-w="1024" data-h="768" aria-pressed="false">Tablet</button><button data-w="390" data-h="800" aria-pressed="false">Phone</button></div><a href="demo.html">Open full screen</a></div>
+    <div class="mat"><div class="device"><div class="screen"><img src="images/ui-building.jpg" alt=""><button class="btn wine" id="start">Start the live floor</button></div></div></div>
+  </div>
+</section>
+
+<section id="workflows" class="wrap">
+  <div class="intro"><h2>Five questions, one map</h2><p>Each view answers the question that team asks most.</p></div>
+  <div class="flow"><div class="tabs" role="tablist" aria-label="Workflow"></div><div class="shot" role="tabpanel" id="shot"></div></div>
+</section>
+
+<section id="story" class="story"><div class="wrap">
+  <h2>Why I made it</h2>
+  <p class="lead">I have designed casino management software since 2021. The people who run a floor often work from tables of numbers, then walk out to find the machine those numbers describe. I wanted to see what changes when the floor itself is the interface.</p>
+  <div class="dec">
+    <article><h3>Routes follow the aisles</h3><p>A straight line between two machines is easy to draw, but nobody walks through a slot bank. Each guest route is calculated around the machines, so it shows the places people really pass.</p></article>
+    <article><h3>An alert ends with a person</h3><p>Every alert carries one action, one name and a set of steps. You can see who was sent, where they are, and when the job is finished.</p></article>
+    <article><h3>One building, not separate screens</h3><p>Open the building and both floors are in view, each with its alerts, how busy it is and how many staff it has. If nobody upstairs is free, someone comes up by elevator, and you can follow them.</p></article>
+    <article><h3>Limits sit beside spend</h3><p>A guest's own loss limit appears in the same view as what they have wagered. Near the limit, the suggested action is a host's check-in, and offers are paused.</p></article>
+  </div>
+  <div class="pair"><img src="images/slots-night.jpg" alt="Close view of slot machines and guests at night" loading="lazy"><img src="images/tables-night.jpg" alt="Close view of blackjack, roulette and baccarat tables at night" loading="lazy"></div>
+  <p class="by">Concept, interaction design and direction by Balram Ravi, Senior Product Designer. Built with Claude Code.</p>
+</div></section>
+
+<section class="wrap faq"><h2>About the demo</h2><div>
+  <details open><summary>Is this a real casino?</summary><p>No. The Juniper, its guests, staff, games and every figure are invented. Nothing is connected to a real system.</p></details>
+  <details><summary>What is TITO?</summary><p>Ticket in, ticket out. A slot machine prints a barcoded ticket instead of paying coins. The guest plays it in another machine or cashes it at a kiosk or the cage. The demo follows one from print to payment.</p></details>
+  <details><summary>What can I try?</summary><p>Open the building, send staff to an alert on either floor, recolour machines by use, coin-in or hold, replay a ticket, open any machine or table, switch to night lighting, and search with S-058, BJ-06 or Nora.</p></details>
+  <details><summary>Does it work on a phone?</summary><p>Yes, with a simpler layout. Drag to move, and pinch to zoom or turn. The step tracker needs a larger screen.</p></details>
+  <details><summary>Where do the 3D people come from?</summary><p>They are from Microsoft’s open-source Rocketbox library, used under the MIT licence. The building, machines and tables are drawn in code with Three.js.</p></details>
+</div></section>
+</main>
+<footer><h2>The floor is open</h2><a class="btn gold" href="demo.html">Open the demo</a><p>An independent concept with simulated data.</p></footer>
+<script src="js/landing.js"></script>
+</body></html>
