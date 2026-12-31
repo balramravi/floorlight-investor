@@ -52,7 +52,7 @@ const PLAN = (() => {
       return { shapes, texts, vb, title, url: URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(root)], { type: 'image/svg+xml' })) }; } finally { host.remove(); } };
 
   /* ---- matching ---- */
-  const near = (a, b, k) => Math.abs(a - b) <= k * Math.max(Math.abs(a), Math.abs(b), 1e-6), round = s => s.t === 'circle' || s.t === 'ellipse', thin = s => Math.min(s.x1 - s.x0, s.y1 - s.y0);
+  const near = (a, b, k) => Math.abs(a - b) <= k * Math.max(Math.abs(a), Math.abs(b), 1e-6), round = s => s.t === 'circle' || (s.t === 'ellipse' && near(s.x1 - s.x0, s.y1 - s.y0, .03)),  thin = s => Math.min(s.x1 - s.x0, s.y1 - s.y0);
   const sig = (s, kind) => kind === 'wall' ? { wall: 1, fill: s.fill, sw: s.sw, thin: thin(s) } : { len: s.len, area: s.area, sw: s.sw, fill: s.fill, dash: s.dash, closed: s.closed, round: round(s) };
   const fits = (s, g) => g.wall ? s.closed && s.fill === g.fill && near(s.sw, g.sw, .08) && near(thin(s), g.thin, .12) : s.closed === g.closed && round(s) === g.round && s.dash === g.dash && s.fill === g.fill && near(s.sw, g.sw, .08) && near(s.len, g.len, .025) && near(s.area, g.area, .04);
   const alike = (P, s, kind) => { if (kind === 'room' || (kind === 'wall' && !s.closed)) return [s.i]; const g = sig(s, kind); return P.shapes.filter(q => fits(q, g)).map(q => q.i); };
@@ -89,6 +89,8 @@ const PLAN = (() => {
 
   /* ---- build the floor file, in metres ---- */
   const pairUp = (A, B, far) => { const L = []; A.forEach((a, i) => B.forEach((b, j) => { const d = hyp(a.c[0] - b.c[0], a.c[1] - b.c[1]); if (d < far) L.push([d, i, j]); })); L.sort((a, b) => a[0] - b[0]); const ai = new Map(), bj = new Set(); for (const [, i, j] of L) if (!ai.has(i) && !bj.has(j)) { ai.set(i, j); bj.add(j); } return ai; };
+  /* a table faces square to its longest straight side, on the side where the seats are. An oval has no straight side, so its seats decide */
+  const facing = (s, a) => { const p = s.subs[0]; let L = 0, t = 0; p.forEach((q, i) => { const r = p[(i + 1) % p.length], l = hyp(r[0] - q[0], r[1] - q[1]); if (l > L) { L = l; t = Math.atan2(r[0] - q[0], r[1] - q[1]); } }); const u = Math.atan2(a[0] - s.c[0], a[1] - s.c[1]), step = L > s.len * .15 ? Math.PI / 2 : Math.PI / 12, base = step > 1 ? t : 0; return base + Math.round((u - base) / step) * step; };
   const build = (P, pickd, perFoot, name) => { const M = perFoot / .3048, S = P.shapes, W = pickd.wall.map(i => S[i]), get = k => pickd[k].map(i => S[i]);
     let box = W.length ? [Math.min(...W.map(s => s.x0)), Math.min(...W.map(s => s.y0)), Math.max(...W.map(s => s.x1)), Math.max(...W.map(s => s.y1))] : null; if (!box) { const a = [...get('machine'), ...get('table')]; const pad = 2 * M; box = [Math.min(...a.map(s => s.x0)) - pad, Math.min(...a.map(s => s.y0)) - pad, Math.max(...a.map(s => s.x1)) + pad, Math.max(...a.map(s => s.y1)) + pad]; }
     const ox = (box[0] + box[2]) / 2, oy = (box[1] + box[3]) / 2, r2 = v => Math.round(v * 1000) / 1000, X = p => [r2((p[0] - ox) / M), r2((p[1] - oy) / M)], within = s => s.c[0] > box[0] && s.c[0] < box[2] && s.c[1] > box[1] && s.c[1] < box[3];
@@ -99,7 +101,7 @@ const PLAN = (() => {
     machines.forEach(m => { if (m.seat) return; m.guess = true; const n = machines.filter(q => q.seat).sort((a, b) => hyp(a.x - m.x, a.z - m.z) - hyp(b.x - m.x, b.z - m.z))[0]; if (n) m.r = n.r; });
     const names = (list, test, far) => { const T = P.texts.filter(t => test(t.s)).map(t => ({ t, c: [t.x, t.y] })), p = pairUp(list, T, far); return list.map((s, i) => p.has(i) ? T[p.get(i)].t.s : ''); };
     const left = stools.filter((_, j) => !usedS.has(j)), tn = names(tabs, s => TABLE.some(([r]) => r.test(s)), size * 4), seats = tabs.map(() => []); const spare = []; left.forEach(q => { let b = -1, bd = size * 2.7; tabs.forEach((s, i) => { const d = hyp(s.c[0] - q.c[0], s.c[1] - q.c[1]); if (d < bd) { bd = d; b = i; } }); b < 0 ? spare.push(X(q.c)) : seats[b].push(q); });
-    const tables = tabs.map((s, i) => { const [x, z] = X(s.c), q = seats[i], a = q.length ? [q.reduce((t, p) => t + p.c[0], 0) / q.length, q.reduce((t, p) => t + p.c[1], 0) / q.length] : null, r = s.face !== undefined ? s.face : a ? Math.round(Math.atan2(a[0] - s.c[0], a[1] - s.c[1]) / (Math.PI / 12)) * Math.PI / 12 : 0, [w, d] = span(s, r); const type = s.type || (TABLE.find(([e]) => e.test(tn[i])) || [0, 'Table'])[1]; let seats2 = q.map(p => X(p.c));
+    const tables = tabs.map((s, i) => { const [x, z] = X(s.c), q = seats[i], a = q.length ? [q.reduce((t, p) => t + p.c[0], 0) / q.length, q.reduce((t, p) => t + p.c[1], 0) / q.length] : null, r = s.face !== undefined ? s.face : a ? facing(s, a) : 0, [w, d] = span(s, r); const type = s.type || (TABLE.find(([e]) => e.test(tn[i])) || [0, 'Table'])[1]; let seats2 = q.map(p => X(p.c));
       /* pictures: seats are placed round the players' side */
       if (s.face !== undefined) { const n = type === 'Blackjack' ? 6 : 7; seats2 = Array.from({ length: n }, (_, j) => { const a = -1.15 + 2.3 * j / (n - 1), u = Math.sin(a) * (w / 2 + .4), v = Math.cos(a) * (d + .25) - d * .45; return [r2(x + Math.cos(r) * u + Math.sin(r) * v), r2(z - Math.sin(r) * u + Math.cos(r) * v)]; }); }
       return { id: tn[i], type, x, z, r: r2(r), w: r2(w), d: r2(d), seats: seats2, src: s.i }; });
