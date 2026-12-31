@@ -33,7 +33,7 @@ Do not put real casino data, customer floor plans, passwords or anything from an
 | Two-floor demo with alerts, staff and elevator | Works, with simulated data |
 | Floor plan import from SVG | Works, tested on three drawing styles |
 | Floor plan import from PNG and JPG | Works, tested on three drawings |
-| Alerts and jobs on an imported floor | Not started |
+| Alerts, staff and jobs on an imported floor | Works, with simulated data |
 | Reading machine numbers from pictures | Not started |
 | Investor landing page and pitch deck | Not started |
 
@@ -73,6 +73,8 @@ Do not put real casino data, customer floor plans, passwords or anything from an
 
 ## Floor plan import
 
+For the pitch: upload a plan, publish it, click any machine and press **Start a jackpot here**, then send Megan.
+
 Open `import.html`. Four steps: upload a plan, match what is on it, review what was found, then explore the 3D floor.
 
 - **SVG:** shapes, numbers and scale are read from the file
@@ -83,6 +85,7 @@ Open `import.html`. Four steps: upload a plan, match what is on it, review what 
 | `js/plan.js` | Reads any SVG plan, suggests matches, works out the scale, runs the checks, compares versions |
 | `js/picture.js` | Finds lookalikes in pictures, on several cores |
 | `js/floor3d.js` | Draws any floor file in 3D |
+| `js/live.js` | Guests, staff, alerts and jobs on any imported floor |
 | `js/import.js` | The four screens |
 | `js/sample-plan.js` | The sample plan, as used by the import page |
 | `samples/juniper-floor-1.svg` | The same plan as a file, to try the upload with |
@@ -92,7 +95,8 @@ What it does not do yet:
 - PDF, DWG and DXF files are refused with an explanation
 - Pictures are not read for machine numbers. Numbers are assigned and can be changed one by one
 - Picture search has been tested on three drawings only. Photos taken at an angle are not straightened
-- Imported floors show simulated activity. They are not connected to the alerts, jobs and guests in `demo.html`
+- Everything that happens on an imported floor is simulated. No casino system is connected
+- Imported floors have one level. The elevator, ticket tracking and guest journeys are only in `demo.html`
 - Each browser remembers one floor. There are no customer accounts and no server
 
 The sample plan is an original drawing of a fictional casino, made for this project.
